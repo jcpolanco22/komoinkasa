@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   Coffee,
@@ -25,9 +26,10 @@ import {
 import {
   BUSINESS_INFO,
   COLD_COFFEE_SPECIALTIES,
+  DEFAULT_SITE_CONFIG,
   MENU_CATEGORIES,
-  MENU_ITEMS,
   type MenuCategory,
+  type SiteContentConfig,
 } from "@/data/menu";
 
 interface OrderLine {
@@ -42,7 +44,12 @@ function formatRD(amount: number) {
   return `RD$ ${amount.toLocaleString("en-US")}`;
 }
 
-export default function KomoSite() {
+export default function KomoSite({
+  initialConfig = DEFAULT_SITE_CONFIG,
+}: {
+  initialConfig?: SiteContentConfig;
+}) {
+  const { images, menuItems } = initialConfig;
   const [activeCat, setActiveCat] = useState<MenuCategory>("all");
   const [search, setSearch] = useState("");
   const [order, setOrder] = useState<OrderLine[]>([]);
@@ -53,7 +60,7 @@ export default function KomoSite() {
 
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return MENU_ITEMS.filter((item) => {
+    return menuItems.filter((item) => {
       const catOk = activeCat === "all" || item.category === activeCat;
       const searchOk =
         !q ||
@@ -61,7 +68,7 @@ export default function KomoSite() {
         item.description.toLowerCase().includes(q);
       return catOk && searchOk;
     });
-  }, [activeCat, search]);
+  }, [menuItems, activeCat, search]);
 
   const addItem = (id: string, name: string, price: number, image: string) => {
     setOrder((prev) => {
@@ -121,7 +128,7 @@ export default function KomoSite() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           <a href="#inicio" className="flex items-center gap-3 group">
             <img
-              src="/images/logo.jpg"
+              src={images.logoUrl}
               alt="Logo Komo en Kasa Coffee Shop"
               className="w-12 h-12 rounded-2xl object-cover border border-[#D8BFA6] shadow-sm group-hover:scale-105 transition-transform"
             />
@@ -286,7 +293,7 @@ export default function KomoSite() {
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-3xl overflow-hidden border-4 border-white/15 shadow-2xl bg-[#1D120D]">
                 <img
-                  src="/images/hero-local.jpg"
+                  src={images.heroUrl}
                   alt="Portada de Komo en Kasa Coffee Shop con barra y terraza de dos niveles"
                   className="w-full h-[380px] sm:h-[450px] object-cover"
                 />
@@ -294,7 +301,7 @@ export default function KomoSite() {
 
                 <div className="absolute top-4 left-4 bg-[#FAF5EE]/95 text-[#2C1D16] rounded-2xl p-2 shadow-xl flex items-center gap-2.5 border border-[#DFCBB5]">
                   <img
-                    src="/images/logo.jpg"
+                    src={images.logoUrl}
                     alt="Komo en Kasa Logo"
                     className="w-12 h-12 rounded-xl object-cover"
                   />
@@ -529,14 +536,14 @@ export default function KomoSite() {
                   className="bg-white/5 border border-white/15 rounded-3xl overflow-hidden cursor-zoom-in group"
                   onClick={() =>
                     setLightbox({
-                      src: "/images/picadera-mixta.jpg",
+                      src: images.picaderaFeatureUrl,
                       title: "Bandeja Picadera Mixta Komo en Kasa",
                     })
                   }
                 >
                   <div className="relative h-64 overflow-hidden">
                     <img
-                      src="/images/picadera-mixta.jpg"
+                      src={images.picaderaFeatureUrl}
                       alt="Picadera mixta real de Komo en Kasa con empanaditas, quipes, croquetas y wraps"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -559,13 +566,13 @@ export default function KomoSite() {
                   className="bg-white rounded-3xl overflow-hidden cursor-zoom-in border border-white/20 shadow-xl"
                   onClick={() =>
                     setLightbox({
-                      src: "/images/cafe-frio-menu.jpg",
+                      src: images.coldCoffeePosterUrl,
                       title: "Carta de Bebidas de Café Frías",
                     })
                   }
                 >
                   <img
-                    src="/images/cafe-frio-menu.jpg"
+                    src={images.coldCoffeePosterUrl}
                     alt="Carta de 10 Bebidas de Café Frías de Komo en Kasa"
                     className="w-full h-auto object-contain"
                   />
@@ -613,7 +620,7 @@ export default function KomoSite() {
                             `cold-${drink.num}`,
                             `Café Frío: ${drink.name}`,
                             drink.price,
-                            "/images/menu/frappe-cafe.jpg"
+                            images.coldCoffeeItemUrl
                           )
                         }
                         className="shrink-0 w-8 h-8 rounded-full bg-white/15 hover:bg-[#B56542] text-white flex items-center justify-center transition-colors"
@@ -739,7 +746,7 @@ export default function KomoSite() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/images/logo.jpg"
+                src={images.logoUrl}
                 alt="Komo en Kasa"
                 className="w-11 h-11 rounded-xl object-cover"
               />
@@ -789,6 +796,14 @@ export default function KomoSite() {
                 >
                   Grupo EmpresaGMG
                 </a>
+              </li>
+              <li>
+                <Link
+                  href="/admin"
+                  className="hover:text-white transition-colors text-[#E3A873]"
+                >
+                  ⚙️ Panel Admin (Editar Imágenes)
+                </Link>
               </li>
             </ul>
           </div>

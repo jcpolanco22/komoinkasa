@@ -17,6 +17,19 @@ export interface MenuItem {
   image: string;
 }
 
+export interface SiteImagesConfig {
+  logoUrl: string;
+  heroUrl: string;
+  picaderaFeatureUrl: string;
+  coldCoffeePosterUrl: string;
+  coldCoffeeItemUrl: string;
+}
+
+export interface SiteContentConfig {
+  images: SiteImagesConfig;
+  menuItems: MenuItem[];
+}
+
 export const BUSINESS_INFO = {
   name: "Komo en Kasa",
   subtitle: "Coffee Shop · Café Bar & Snack",
@@ -190,3 +203,16 @@ export const MENU_ITEMS: MenuItem[] = [
     image: "/images/menu/mojito-chinola.jpg",
   },
 ];
+
+export const DEFAULT_SITE_IMAGES: SiteImagesConfig = {
+  logoUrl: "/images/logo.jpg",
+  heroUrl: "/images/hero-local.jpg",
+  picaderaFeatureUrl: "/images/picadera-mixta.jpg",
+  coldCoffeePosterUrl: "/images/cafe-frio-menu.jpg",
+  coldCoffeeItemUrl: "/images/menu/frappe-cafe.jpg",
+};
+
+export const DEFAULT_SITE_CONFIG: SiteContentConfig = {
+  images: DEFAULT_SITE_IMAGES,
+  menuItems: MENU_ITEMS,
+};
